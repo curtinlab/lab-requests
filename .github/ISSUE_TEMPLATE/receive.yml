@@ -1,0 +1,74 @@
+name: Receive an order
+description: Log a delivery into the inventory. (Easiest from the Receive link in the order's issue, or the item's Receive button on the inventory site, which fill this in.)
+title: "Receive: "
+labels: ["receive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Log a delivery.** If you came from a **Receive** link, the order and the item's usual spot are filled in: check them against what you did, then click **Create**. Within about a minute the amount is added to the stock and the order closes.
+
+        For a **new item**, the reply gives you its inventory ID to write on the label.
+
+        ⚠️ This repo is **public**: don't put anything private here.
+  - type: input
+    id: order
+    attributes:
+      label: Order ID
+      placeholder: e.g. O-012
+    validations:
+      required: true
+  - type: input
+    id: qty
+    attributes:
+      label: How many arrived
+      description: In the units the inventory counts this item in (the title says which, e.g. bottles or boxes). Leave blank to keep the stock count as it is.
+      placeholder: e.g. 2
+  - type: input
+    id: room
+    attributes:
+      label: Room it went to
+      description: 228, 230 or 5.
+      placeholder: e.g. 228
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Storage location
+      description: The numbered zone from the floor plan, or e.g. "-20 °C Freezer", "Fridge/Freezer".
+      placeholder: e.g. 25
+    validations:
+      required: true
+  - type: input
+    id: sublocation
+    attributes:
+      label: Sub-location
+      description: Optional, e.g. Shelf 2, Drawer 1, Rack C.
+      placeholder: e.g. Shelf 2
+  - type: input
+    id: expiry
+    attributes:
+      label: Expiration date (kits only)
+      placeholder: YYYY-MM-DD, e.g. 2027-03-31
+  - type: input
+    id: lot
+    attributes:
+      label: Lot number
+      description: Optional. Saved in the item's notes.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category (new chemicals only)
+      description: Only needed for a chemical the lab didn't have before.
+      options:
+        - Chemical
+        - Media
+        - Reagent
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Put away
+      options:
+        - label: It's put away, and the label (and inventory ID, for a new item) is on it.
+          required: true
