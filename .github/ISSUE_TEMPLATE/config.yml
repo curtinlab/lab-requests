@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reorder something already in the inventory
+    url: https://curtinlab.github.io/lab-inventory/
+    about: Find the item on the inventory site, open it, and click its Request reorder button.

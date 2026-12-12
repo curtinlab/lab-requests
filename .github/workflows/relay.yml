@@ -1,0 +1,39 @@
+# Passes each new issue, and each new comment on an order issue, to the private
+# curtinlab/lab-inventory repo, which does all the work (allowlist, Orders sheet, replies).
+# Nothing from the issue is run or checked out here: only its number is passed on.
+name: Relay to the inventory
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  relay:
+    # Skip the lab bot's own comments, pull requests, and comments on issues that aren't orders.
+    if: >-
+      github.event.sender.type != 'Bot' && !github.event.issue.pull_request &&
+      (github.event_name == 'issues' || contains(github.event.issue.labels.*.name, 'order'))
+    runs-on: ubuntu-latest
+    steps:
+      - id: bot
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.LAB_BOT_APP_ID }}
+          private-key: ${{ secrets.LAB_BOT_PRIVATE_KEY }}
+          owner: curtinlab
+          repositories: lab-inventory
+      - name: Send to lab-inventory
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          EVENT: ${{ github.event_name }}
+          ISSUE: ${{ github.event.issue.number }}
+          COMMENT: ${{ github.event.comment.id }}
+        run: |
+          jq -n --arg e "$EVENT" --arg i "$ISSUE" --arg c "$COMMENT" \
+            '{event_type: "lab-request", client_payload: {event: $e, issue: $i, comment: $c}}' |
+          gh api repos/curtinlab/lab-inventory/dispatches --input -
+          echo "Sent $EVENT #$ISSUE"

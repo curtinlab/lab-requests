@@ -1,0 +1,30 @@
+name: Reorder an item
+description: Ask for more of something already in the inventory. (Easiest from the item's Request reorder button on the inventory site, which fills this in.)
+title: "Reorder: "
+labels: ["reorder"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Reorder an item from the [inventory](https://curtinlab.github.io/lab-inventory/).** If you came from the item's **Request reorder** button, the ID is already filled in: add how many and click **Create**.
+
+        ⚠️ This repo is **public**: don't put anything private in the notes.
+  - type: input
+    id: item
+    attributes:
+      label: Item ID
+      description: The 5-character ID from the inventory, e.g. 84B63.
+      placeholder: e.g. 84B63
+    validations:
+      required: true
+  - type: input
+    id: qty
+    attributes:
+      label: How many
+      description: Leave blank to let the orderer decide.
+      placeholder: e.g. 2
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: For example how soon you need it, or a different size.
