@@ -1,0 +1,91 @@
+name: Submit a sample
+description: Log a box, tube, rack or plate of research samples you've put in a freezer. The reply gives its inventory ID for the label.
+title: "New sample: "
+labels: ["sample"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Log a sample you've put in a freezer.** Within about a minute it's in the inventory, and the reply gives you its **ID to write on the label**.
+
+        Position codes:
+        - **−80:** `S2-R1-L2` = shelf 2 (from top), rack 1, level 2. Add `-C3` for column 3 from the back.
+        - **−20:** `S2-P4-B` = shelf 2, position 4, Back (or `F` for front). Door bins are `D1`, `D2`.
+        - **Walk-in:** `W1-S2-P2` = walk-in 1, shelf 2, position 2.
+
+        ⚠️ This repo is **public**: don't put anything private here.
+  - type: input
+    id: label
+    attributes:
+      label: Label on the box or tube
+      placeholder: e.g. Hanseniaspora experiment, day 7
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Box
+        - 1.5 mL tube box
+        - 1.5 mL tube rack
+        - 50 mL tube
+        - Deep well plate
+        - Tub
+        - Jar
+        - Jug
+        - Block
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: qty
+    attributes:
+      label: How many tubes or items in it
+      placeholder: e.g. 21
+  - type: input
+    id: owner
+    attributes:
+      label: Your initials
+      placeholder: e.g. CMS
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: Optional.
+  - type: dropdown
+    id: freezer
+    attributes:
+      label: Freezer
+      options:
+        - -80 °C Freezer
+        - -20 °C Freezer
+        - Walk-in freezer
+    validations:
+      required: true
+  - type: input
+    id: position
+    attributes:
+      label: Position code
+      description: See the codes above.
+      placeholder: e.g. S2-R1-L2
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      description: When the samples were made. Leave blank for this year.
+      placeholder: e.g. 2026
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. E.g. what's inside, sample codes.
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Optional. Drag a photo of the box and label in here.

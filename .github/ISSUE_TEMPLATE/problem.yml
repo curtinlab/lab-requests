@@ -1,0 +1,38 @@
+name: Report a problem
+description: Something in the inventory is wrong (location, amount, label), or a strain tube is missing or didn't grow. (Easiest from the item's button on the inventory site.)
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Report something that's wrong.** This goes to Chris to fix: nothing in the inventory changes by itself.
+
+        ⚠️ This repo is **public**: don't put anything private here.
+  - type: input
+    id: item
+    attributes:
+      label: Item ID
+      description: The item's ID if there is one (e.g. 84B63, OSCL_Y0412). Leave blank for a problem with a location.
+      placeholder: e.g. 84B63
+  - type: dropdown
+    id: what
+    attributes:
+      label: What's wrong?
+      options:
+        - Wrong location
+        - Wrong amount
+        - Label wrong or missing
+        - Tube missing (strains)
+        - Didn't grow (strains)
+        - Wrong ID or contaminated (strains)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What's wrong, and what's right if you know (e.g. "It's on shelf 3, not shelf 2"). You can drag a photo in here.
+    validations:
+      required: true

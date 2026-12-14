@@ -1,0 +1,25 @@
+# Keeps the Receive form's list of valid locations in step with the inventory's Locations sheet,
+# read from the public inventory site. Runs daily, or from the Actions tab ("Run workflow").
+name: Update Receive form locations
+
+on:
+  schedule:
+    - cron: '17 13 * * *'   # daily, early morning Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update_locations.py
+      - name: Commit if the list changed
+        run: |
+          if git diff --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Receive form: update the list of valid locations"
+          git push

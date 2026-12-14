@@ -1,0 +1,47 @@
+name: Used up / can't find
+description: An item is empty, almost empty, or not where the inventory says. (Easiest from the item's button on the inventory site, which fills this in.)
+title: "Used up: "
+labels: ["stock"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Tell the inventory what you found.** Within about a minute the site updates: *Empty* sets the stock to 0, *Almost empty* shows a **LOW** badge, and *Can't find it* shows a **CAN'T FIND** badge.
+
+        Tick **Also request a reorder** if the lab needs more. That emails Chris an order, just like **Request reorder**.
+
+        ⚠️ This repo is **public**: don't put anything private here.
+  - type: input
+    id: item
+    attributes:
+      label: Item ID
+      description: The 5-character ID from the inventory site or the label.
+      placeholder: e.g. 84B63
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What did you find?
+      options:
+        - Empty (used up)
+        - Almost empty
+        - Can't find it
+    validations:
+      required: true
+  - type: checkboxes
+    id: reorder
+    attributes:
+      label: Reorder
+      options:
+        - label: Also request a reorder
+  - type: input
+    id: qty
+    attributes:
+      label: How many to order (if reordering)
+      placeholder: e.g. 2
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. E.g. where you looked, or what it's needed for.
